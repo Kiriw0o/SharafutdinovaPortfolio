@@ -1,0 +1,12 @@
+const b=document.querySelector('.burger'),n=document.querySelector('nav');function close(){n.classList.remove('open');b.setAttribute('aria-expanded','false')}b.onclick=()=>{let v=n.classList.toggle('open');b.setAttribute('aria-expanded',v)};document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();b.focus()}});document.addEventListener('click',e=>{if(!n.contains(e.target)&&!b.contains(e.target))close()});
+// Desktop: menu opens on hover and stays open while the cursor is over the burger or the menu
+const hoverMQ=matchMedia('(hover: hover) and (pointer: fine)');let hideTimer;
+function openMenu(){clearTimeout(hideTimer);n.classList.add('open');b.setAttribute('aria-expanded','true')}
+function scheduleClose(){clearTimeout(hideTimer);hideTimer=setTimeout(close,150)}
+[b,n].forEach(el=>{el.addEventListener('mouseenter',()=>{if(hoverMQ.matches)openMenu()});el.addEventListener('mouseleave',()=>{if(hoverMQ.matches)scheduleClose()})});
+n.addEventListener('click',e=>{if(e.target.closest('a'))close()});const media=[...document.querySelectorAll('[data-motion]')];let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;function update(){media.forEach(el=>{if(el.tagName==='VIDEO'){if(paused)el.pause();else el.play().catch(()=>{})}else el.src=paused?el.dataset.still:el.dataset.motion});let t=document.querySelector('.motion-toggle');if(t)t.textContent=paused?'Включить анимации':'Остановить анимации'};if(media.length){document.querySelector('.motion-toggle').onclick=()=>{paused=!paused;update()};update()}
+// Decorative trail; native cursor and click targets remain intact.
+if(matchMedia('(pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)').matches){
+ const layer=document.createElement('div');layer.className='sparkle-layer';layer.setAttribute('aria-hidden','true');document.body.append(layer);let last=0;
+ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||performance.now()-last<32)return;last=performance.now();for(let i=0;i<2;i++){const p=document.createElement('i');p.className='sparkle';p.style.left=(e.clientX+(Math.random()-.5)*15)+'px';p.style.top=(e.clientY+(Math.random()-.5)*15)+'px';p.style.setProperty('--s',(4+Math.random()*7)+'px');p.style.setProperty('--dx',((Math.random()-.5)*36)+'px');p.style.setProperty('--c',i?'#E3E3E3':'#DE1D47');layer.append(p);p.addEventListener('animationend',()=>p.remove(),{once:true});setTimeout(()=>p.remove(),800)}} ,{passive:true});
+}
